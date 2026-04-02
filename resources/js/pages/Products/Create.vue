@@ -47,7 +47,7 @@ const handleSubmit = () => {
                     <Input v-model="form.description" type="text" placeholder="Description" />
                     <div class="text-sm text-red-600" v-if="form.errors.description">{{ form.errors.description }}</div>
                 </div>
-                <Button type="submit">Add Product</Button>
+                <Button type="submit" :disabled="form.processing">Add Product</Button>
             </form>
         </div>
     </AppLayout>

@@ -10,7 +10,9 @@ class ProductController extends Controller
 {
     public function index()
     {
-        return Inertia::render('Products/Index', []);
+        $products = Product::latest()->get();
+
+        return Inertia::render('Products/Index', compact('products'));
     }
 
     public function create()
@@ -30,5 +32,34 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')->with('message', 'Product save sucessfully');
 
+    }
+
+    public function edit(Product $product)
+    {
+        return Inertia::render('Products/Edit', compact('product'));
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric',
+            'description' => 'nullable|string',
+        ]);
+
+        $product->update([
+            'name' => $request->input('name'),
+            'price' => $request->input('price'),
+            'description' => $request->input('description'),
+        ]);
+
+        return redirect()->route('products.index')->with('message', 'Product updated sucessfully');
+    }
+
+    public function destroy(Product $product)
+    {
+        $product->delete();
+
+        return redirect()->route('products.index')->with('message', 'Product deleted sucessfully');
     }
 }

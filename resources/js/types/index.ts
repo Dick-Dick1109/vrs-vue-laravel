@@ -20,6 +20,7 @@ export interface SharedData {
     name: string;
     quote: { message: string; author: string };
     auth: Auth;
+    flash?: { message?: string };
     ziggy: {
         location: string;
         url: string;
@@ -27,6 +28,7 @@ export interface SharedData {
         defaults: Record<string, unknown>;
         routes: Record<string, string>;
     };
+    [key: string]: unknown;
 }
 
 export interface User {
